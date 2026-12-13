@@ -1,0 +1,13 @@
+# Compiled binaries
+punto
+Punto
+*.o
+
+# Swift build artifacts
+.build/
+.swiftpm/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

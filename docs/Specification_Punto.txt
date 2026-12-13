@@ -1,0 +1,215 @@
+// =======================================================
+// COLOR
+// Représente une couleur permettant de vérifier son identicité avec une autre couleur.
+// Il ne devrait y en avoir que 2 (une couleur par joueur).
+// =======================================================
+
+// Constructeur de l'objet Couleur tel qu'il traduit un entier en objet Couleur.
+init: Int -> Color
+
+// Requête pour vérifier son identicité avec une couleur donnée.
+// retour: VRAI si la couleur donnée est identiques, FAUX sinon.
+isSame: Color x Color -> Bool
+
+// =======================================================
+// VALUE
+// Représente une valeur et permet de vérifier si un autre objet valeur y est strictement supérieur.
+//=======================================================
+
+// Constructeur de l'objet Valeur.
+// pre: L'entier "a" en paramètre est compris entre 1 et 9 tel que 0 < a < 10.
+init: Int -> Value
+
+// Accesseur de la propriété valeur.
+value: Value -> Int
+
+// Requête pour vérifier si la valeur est strictement supérieure à une valeur donnée en paramètre.
+// retour: Pour "a" et "b" les valeurs sous forme d'entier des paramètres, retourne VRAI si "a > b", FAUX sinon.
+isGreaterThan: Value x Value -> Bool 
+
+// =======================================================
+// CARD
+// Une carte est représentée par une combinaison d'une valeur et d'une couleur.
+// Il devrait en exister simultanément 2 par exemplaire.
+// =======================================================
+
+// Constructeur de l'objet Carte.
+init: Value x Color -> Card
+
+// Accesseur de la propriété couleur.
+color: Card -> Color
+
+// Accesseur de la propriété valeur.
+value: Card -> Value
+
+// =======================================================
+// POSITION
+// Représente une position relative/adjacente (à un point), tel que 5 dans ce tableau est le point en question :
+// 1 | 2 | 3
+// 4 | 5 | 6
+// 7 | 8 | 9
+// On donnera par exemple : 9 signifie "en bas à droite", 5 signifie "superposé", 4 signifie "à gauche", ... 
+// L'objet est utilisé pour encapsuler la logique de placement des cartes à des fins de lisibilité.
+// =======================================================
+
+// Constructeur de l'objet Position tel qu'il traduit un entier en objet Position.
+// pre: L'entier "a" en paramètre est compris entre 1 et 9 tel que "0 < a < 10".
+init: Int -> Position
+
+// Accesseur qui donne la position retraduite sous forme d'entier.
+position: Position -> Int
+
+// =======================================================
+// PLACEDCARD
+// Représente une carte placée (sur le terrain de jeu), laquelle permet de : 
+// - Vérifier si un emplacement adjacent est libre.
+// - Donner la carte placée à une position adjacente.
+// - Vérifier si l'on peut placer une carte donnée à une position adjacente.
+// - Placer une carte donnée à une position adjacente.
+// =======================================================
+
+// Constructeur de l'objet Carte, pour initialiser la partie (entre autre, permet de placer la première carte).
+init: Card -> PlacedCard
+
+// Indique si la place est libre à la position relative donnée (s'il n'y a pas de voisin <=> il n'y a pas de carte).
+isFree: PlacedCard x Position -> Bool
+
+// Requête pour récupérer un voisin.
+// pre: Un voisin existe à la position donnée.
+// retour: La carte placée à la position adjacente donnée.
+getNeighboor: PlacedCard x Position -> PlacedCard
+
+// Place une nouvelle carte depuis une carte déjà placée.
+// pre: La carte peut être placée à la position donnée en paramètre.
+cardPlacement: PlacedCard x Card x Position -> PlacedCard
+
+// Indique si une carte donnée peut être placée à la position donnée.
+canPlaceCard: PlacedCard x Card x Position -> Bool
+
+//Les propriétés ajoutées dans la spécification suite à notre demande :
+
+//Accesseur de la carte.
+Card: PlacedCard ->Card
+
+// Verifie si la carte consitue un allignement gagnant.
+// retour: VRAI s'il existe un alignement gagnant comprenant cette carte, FAUX sinon.
+isAligned: PlacedCard -> Bool
+
+// =======================================================
+// DECK
+// Représente une pioche d'une même couleur donnée, laquelle permet de :
+// - Vérifier si elle est vide.
+// - Regarder la carte du dessus.
+// - Piocher une carte.
+// - Se mélanger.
+// =======================================================
+
+// Constructeur de l'objet Pioche.
+// post: Une pile de 18 cartes d'une même couleur (donnée en paramètre) où chaque valeur (un entier v tel que 0 < v < 10) est présente 2 fois et dans un ordre aléatoire.
+init: Color -> Deck
+
+// Vérifie si la pioche est vide.
+isEmpty: Deck -> Bool
+
+// Donne la carte du dessus de la pioche.
+// pre: La pioche n'est pas vide.
+topCard: Deck -> Card
+
+// Pioche une carte.
+// pre: La pioche n'est pas vide
+// post: La pioche, qui est une pile, est dépilée d'un objet.
+// 	<=> sa taille est réduite de 1, la carte du dessus est une autre instance de l'objet Carte que celle qui vient d'être piochée OU il n'y a plus de carte si la pioche est vide.
+draw: Deck -> Deck
+
+// Mélange la pioche avec 18 nouvelles cartes.
+// post: la pioche sera reinitialisée (de retour à son état initial).
+shuffle: Deck -> Deck
+
+// =======================================================
+// PLAYER
+// Le joueur est representé par sa couleur (qu'il garde pour toutes les manches). Ce dernier peut :
+// - Incrémenter son score.
+// - Donner sa couleur, son score ou son deck.
+// - Piocher une carte
+// - Mélanger son deck
+// =======================================================
+
+// Constructeur de l'objet Player.
+init: Color -> Player
+
+// Incrémente de 1 le score du joueur.
+// pre: le score est strictement inférieur à 2.
+// post: le compteur de score est incrémenté de 1
+win: Player -> Player
+
+// Accesseur de la propriété score
+score: Player -> Int
+
+// Accesseur de la propriété couleur.
+color: Player -> Color
+
+// Accesseur de la propriété couleur.
+deck: Player -> Deck
+
+// Pioche une carte depuis la pioche du joueur.
+// pre: La pioche du joueur n'est pas vide
+// post: La pioche, qui est une pile, est dépilée d'un objet.
+// 	<=> sa taille est réduite de 1, la carte du dessus est une autre instance de l'objet Carte que celle qui vient d'être piochée.
+draw: Player -> Player
+
+// Mélange la pioche du joueur avec 18 nouvelles cartes.
+// post: la pioche du joueur sera reinitialisée (de retour à son état initial).
+shuffle: Player -> Player
+
+// =======================================================
+// ROUND
+// Représente une manche, laquelle permet de :
+// - Indiquer quel joueur a la main.
+// - Effectueur un coup.
+// - Indiquer si la manche est terminée.
+// - Indiquer quel joueur a gagné la manche.
+// =======================================================
+
+// Constructeur de l'objet Manche.
+init: Player x Player -> Round
+
+// Indique à qui est la main (quel joueur doit jouer).
+// retour: Le joueur qui doit effectuer le prochain coup.
+whichTurn: Round -> Int
+
+// Effectue un mouvement (enregistre le placement d'une nouvelle carte).
+// post: La propriété "whichTurn" indiquera un autre joueur (celui qui doit maintenant jouer).
+makeMove: Round x PlacedCard -> Round
+
+// Vérifie si la partie est terminée, laquelle est terminée si 5 cartes de la même couleur sont allignées OU le 18ème tour est terminé.
+// retour: VRAI si la partie est terminée, FAUX sinon.
+isRoundFinished: Round -> Bool
+
+// Récupère le numéro du joueur gagnant.
+// retour: 1 si le joueur 1 a gagné, 2 si le joueur 2 a gagné, ou autre chose si partie nulle ou non terminée (zéro par exemple).
+winningPlayer: Round -> Int
+
+// -------------------------------------------------------
+// GAME
+// Représente un jeu de punto à deux joueurs (n°1 et n°2), lequel permet de:
+// - Accéder à un joueur.
+// - Enregistrer la fin d'une manche.
+// - Indiquer si le jeu est terminé.
+// -------------------------------------------------------
+
+// Constructeur de l'objet Jeu.
+// pre: Les deux objets joueurs donnés en paramètre ont une couleur différente.
+init: Player x Player -> Game
+
+// Requête pour accéter à un joueur en particulier.
+// pre: L'entier positif "n" donné en paramètre vaut 1 ou 2.
+// retour: Le joueur n°1 pour "n == 1" ou le joueur n°2 pour "n == 2"
+player: Game x Int -> Player
+
+// Enregistre la fin d'une manche.
+// post: Incrémente le score du joueur gagnant s'il y en a un
+handleEndOfRound: Game x Round -> Game
+
+// Accesseur qui indique si le jeu est terminé.
+// retour: VRAI si au moins un joueur a un score d'au moins 2, FAUX sinon
+isGameFinished: Game -> Bool
